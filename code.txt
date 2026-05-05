@@ -1,0 +1,351 @@
+✅ 1. RELATIVE LAYOUT PROJECT
+
+📄 AndroidManifest.xml
+
+<manifest package="com.example.relative"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:label="Relative Demo">
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+
+📄 activity_main.xml
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/t1"
+        android:text="Enter Name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/et"
+        android:layout_below="@id/t1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/b1"
+        android:text="Submit"
+        android:layout_below="@id/et"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/t2"
+        android:layout_below="@id/b1"
+        android:text=""
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</RelativeLayout>
+
+📄 MainActivity.kt
+
+package com.example.relative
+
+import android.os.Bundle
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val et = findViewById<EditText>(R.id.et)
+        val btn = findViewById<Button>(R.id.b1)
+        val tv = findViewById<TextView>(R.id.t2)
+
+        btn.setOnClickListener {
+            tv.text = "Hello " + et.text.toString()
+        }
+    }
+}
+
+
+✅ 2. TABLE LAYOUT PROJECT
+
+📄 activity_main.xml
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:stretchColumns="*"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TableRow>
+        <TextView android:text="Name"/>
+        <TextView android:text="Age"/>
+    </TableRow>
+
+    <TableRow>
+        <TextView android:text="Shyam"/>
+        <TextView android:text="20"/>
+    </TableRow>
+</TableLayout>
+
+📄 MainActivity.kt
+
+package com.example.table
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+}
+
+✅ 3. NOTIFICATION PROJECT (WITH XML)
+
+📄 res/layout/activity_main.xml
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/btnNotify"
+        android:text="Show Notification"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+
+📄 MainActivity.kt
+package com.example.notification
+
+import android.app.*
+import android.os.*
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.NotificationCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private val channelId = "demo"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val btn = findViewById<Button>(R.id.btnNotify)
+
+        // Create channel
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                channelId, "Demo", NotificationManager.IMPORTANCE_DEFAULT
+            )
+            val manager = getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(channel)
+        }
+
+        btn.setOnClickListener {
+            val builder = NotificationCompat.Builder(this, channelId)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentTitle("Notification")
+                .setContentText("Hello Shyam")
+
+            val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+            manager.notify(1, builder.build())
+        }
+    }
+}
+
+
+✅ 4. DIALOG BOX PROJECT (WITH XML)
+
+📄 res/layout/activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <Button
+        android:id="@+id/btnDialog"
+        android:text="Open Dialog"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+
+📄 MainActivity.kt
+package com.example.dialog
+
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.*
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val btn = findViewById<Button>(R.id.btnDialog)
+
+        btn.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle("Exit")
+                .setMessage("Are you sure?")
+                .setPositiveButton("Yes") { _, _ -> finish() }
+                .setNegativeButton("No", null)
+                .show()
+        }
+    }
+}
+
+
+✅ 6. CRUD PROJECT (WITH XML UI)
+📄 res/layout/activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/etName"
+        android:hint="Enter Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnAdd"
+        android:text="Add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnShow"
+        android:text="Show Data"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/tvData"
+        android:text=""
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>
+
+📄 MainActivity.kt
+package com.example.crud
+
+import android.os.Bundle
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var db: DBHelper
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val et = findViewById<EditText>(R.id.etName)
+        val btnAdd = findViewById<Button>(R.id.btnAdd)
+        val btnShow = findViewById<Button>(R.id.btnShow)
+        val tv = findViewById<TextView>(R.id.tvData)
+
+        db = DBHelper(this)
+
+        btnAdd.setOnClickListener {
+            db.insert(et.text.toString())
+            Toast.makeText(this, "Inserted", Toast.LENGTH_SHORT).show()
+        }
+
+        btnShow.setOnClickListener {
+            val cursor = db.getAll()
+            val data = StringBuilder()
+
+            while (cursor.moveToNext()) {
+                data.append(cursor.getString(1)).append("\n")
+            }
+
+            tv.text = data.toString()
+        }
+    }
+}
+
+📄 DBHelper.kt
+package com.example.crud
+
+import android.content.*
+import android.database.Cursor
+import android.database.sqlite.*
+
+class DBHelper(context: Context) :
+    SQLiteOpenHelper(context, "DB", null, 1) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE user(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)")
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+
+    fun insert(name: String) {
+        val db = writableDatabase
+        val cv = ContentValues()
+        cv.put("name", name)
+        db.insert("user", null, cv)
+    }
+
+    fun getAll(): Cursor {
+        return readableDatabase.rawQuery("SELECT * FROM user", null)
+    }
+}
+
+✅ 8. TEXT TO SPEECH PROJECT
+📄 activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText android:id="@+id/et"/>
+    <Button android:id="@+id/speak" android:text="Speak"/>
+</LinearLayout>
+
+
+📄 MainActivity.kt
+package com.example.tts
+
+import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.widget.*
+import androidx.appcompat.app.AppCompatActivity
+import java.util.*
+
+class MainActivity : AppCompatActivity() {
+
+    lateinit var tts: TextToSpeech
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val et = findViewById<EditText>(R.id.et)
+        val btn = findViewById<Button>(R.id.speak)
+
+        tts = TextToSpeech(this) {
+            tts.language = Locale.ENGLISH
+        }
+
+        btn.setOnClickListener {
+            tts.speak(et.text.toString(), TextToSpeech.QUEUE_FLUSH, null, null)
+        }
+    }
+}

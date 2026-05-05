@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Code Viewer - ElectroMart</title>
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #eaeded;
+}
+
+.navbar {
+    background-color: #131921;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.back-btn {
+    margin-left: auto;
+    background-color: #febd69;
+    color: #131921;
+    border: none;
+    padding: 8px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.back-btn:hover { background-color: #f7ca00; }
+
+.page-title {
+    background-color: #232f3e;
+    color: white;
+    padding: 16px 30px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.content {
+    padding: 20px 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project {
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+
+.project-title {
+    background-color: #232f3e;
+    color: #febd69;
+    padding: 12px 18px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.file-block { border-top: 1px solid #ddd; }
+
+.file-name {
+    background-color: #f5f5f5;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copy-btn {
+    background-color: #ffd814;
+    border: none;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.copy-btn:hover { background-color: #f7ca00; }
+.copy-btn.done { background-color: #067d62; color: white; }
+
+pre {
+    margin: 0;
+    padding: 16px 18px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    background: #fafafa;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    color: #222;
+}
+
+</style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">⚡ ElectroMart</div>
+    <button class="back-btn" onclick="window.location.href='Electricity.html'">← Back</button>
+</div>
+
+<div class="page-title">📄 Android Code Reference</div>
+
+<div class="content" id="content"></div>
+
+<script>
+
+var projects = [
+  {
+    title: "✅ 1. RELATIVE LAYOUT PROJECT",
+    files: [
+      { name: "📄 AndroidManifest.xml", code: '<manifest package="com.example.relative"\n    xmlns:android="http://schemas.android.com/apk/res/android">\n\n    <application android:label="Relative Demo">\n        <activity android:name=".MainActivity">\n            <intent-filter>\n                <action android:name="android.intent.action.MAIN"/>\n                <category android:name="android.intent.category.LAUNCHER"/>\n            </intent-filter>\n        </activity>\n    </application>\n</manifest>' },
+      { name: "📄 activity_main.xml", code: '<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:padding="20dp"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent">\n\n    <TextView\n        android:id="@+id/t1"\n        android:text="Enter Name"\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"/>\n\n    <EditText\n        android:id="@+id/et"\n        android:layout_below="@id/t1"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"/>\n\n    <Button\n        android:id="@+id/b1"\n        android:text="Submit"\n        android:layout_below="@id/et"\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"/>\n\n    <TextView\n        android:id="@+id/t2"\n        android:layout_below="@id/b1"\n        android:text=""\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"/>\n</RelativeLayout>' },
+      { name: "📄 MainActivity.kt", code: 'package com.example.relative\n\nimport android.os.Bundle\nimport android.widget.*\nimport androidx.appcompat.app.AppCompatActivity\n\nclass MainActivity : AppCompatActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n\n        val et = findViewById<EditText>(R.id.et)\n        val btn = findViewById<Button>(R.id.b1)\n        val tv = findViewById<TextView>(R.id.t2)\n\n        btn.setOnClickListener {\n            tv.text = "Hello " + et.text.toString()\n        }\n    }\n}' }
+    ]
+  },
+  {
+    title: "✅ 2. TABLE LAYOUT PROJECT",
+    files: [
+      { name: "📄 activity_main.xml", code: '<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:stretchColumns="*"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent">\n\n    <TableRow>\n        <TextView android:text="Name"/>\n        <TextView android:text="Age"/>\n    </TableRow>\n\n    <TableRow>\n        <TextView android:text="Shyam"/>\n        <TextView android:text="20"/>\n    </TableRow>\n</TableLayout>' },
+      { name: "📄 MainActivity.kt", code: 'package com.example.table\n\nimport android.os.Bundle\nimport androidx.appcompat.app.AppCompatActivity\n\nclass MainActivity : AppCompatActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n    }\n}' }
+    ]
+  },
+  {
+    title: "✅ 3. NOTIFICATION PROJECT (WITH XML)",
+    files: [
+      { name: "📄 res/layout/activity_main.xml", code: '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:orientation="vertical"\n    android:gravity="center"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent">\n\n    <Button\n        android:id="@+id/btnNotify"\n        android:text="Show Notification"\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"/>\n</LinearLayout>' },
+      { name: "📄 MainActivity.kt", code: 'package com.example.notification\n\nimport android.app.*\nimport android.os.*\nimport android.widget.Button\nimport androidx.appcompat.app.AppCompatActivity\nimport androidx.core.app.NotificationCompat\n\nclass MainActivity : AppCompatActivity() {\n\n    private val channelId = "demo"\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n\n        val btn = findViewById<Button>(R.id.btnNotify)\n\n        // Create channel\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n            val channel = NotificationChannel(\n                channelId, "Demo", NotificationManager.IMPORTANCE_DEFAULT\n            )\n            val manager = getSystemService(NotificationManager::class.java)\n            manager.createNotificationChannel(channel)\n        }\n\n        btn.setOnClickListener {\n            val builder = NotificationCompat.Builder(this, channelId)\n                .setSmallIcon(android.R.drawable.ic_dialog_info)\n                .setContentTitle("Notification")\n                .setContentText("Hello Shyam")\n\n            val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager\n            manager.notify(1, builder.build())\n        }\n    }\n}' }
+    ]
+  },
+  {
+    title: "✅ 4. DIALOG BOX PROJECT (WITH XML)",
+    files: [
+      { name: "📄 res/layout/activity_main.xml", code: '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:gravity="center"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent">\n\n    <Button\n        android:id="@+id/btnDialog"\n        android:text="Open Dialog"\n        android:layout_width="wrap_content"\n        android:layout_height="wrap_content"/>\n</LinearLayout>' },
+      { name: "📄 MainActivity.kt", code: 'package com.example.dialog\n\nimport android.os.Bundle\nimport android.widget.Button\nimport androidx.appcompat.app.*\n\nclass MainActivity : AppCompatActivity() {\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n\n        val btn = findViewById<Button>(R.id.btnDialog)\n\n        btn.setOnClickListener {\n            AlertDialog.Builder(this)\n                .setTitle("Exit")\n                .setMessage("Are you sure?")\n                .setPositiveButton("Yes") { _, _ -> finish() }\n                .setNegativeButton("No", null)\n                .show()\n        }\n    }\n}' }
+    ]
+  },
+  {
+    title: "✅ 6. CRUD PROJECT (WITH XML UI)",
+    files: [
+      { name: "📄 res/layout/activity_main.xml", code: '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:orientation="vertical"\n    android:padding="20dp"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent">\n\n    <EditText\n        android:id="@+id/etName"\n        android:hint="Enter Name"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"/>\n\n    <Button\n        android:id="@+id/btnAdd"\n        android:text="Add"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"/>\n\n    <Button\n        android:id="@+id/btnShow"\n        android:text="Show Data"\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"/>\n\n    <TextView\n        android:id="@+id/tvData"\n        android:text=""\n        android:layout_width="match_parent"\n        android:layout_height="wrap_content"/>\n</LinearLayout>' },
+      { name: "📄 MainActivity.kt", code: 'package com.example.crud\n\nimport android.os.Bundle\nimport android.widget.*\nimport androidx.appcompat.app.AppCompatActivity\n\nclass MainActivity : AppCompatActivity() {\n\n    lateinit var db: DBHelper\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n\n        val et = findViewById<EditText>(R.id.etName)\n        val btnAdd = findViewById<Button>(R.id.btnAdd)\n        val btnShow = findViewById<Button>(R.id.btnShow)\n        val tv = findViewById<TextView>(R.id.tvData)\n\n        db = DBHelper(this)\n\n        btnAdd.setOnClickListener {\n            db.insert(et.text.toString())\n            Toast.makeText(this, "Inserted", Toast.LENGTH_SHORT).show()\n        }\n\n        btnShow.setOnClickListener {\n            val cursor = db.getAll()\n            val data = StringBuilder()\n            while (cursor.moveToNext()) {\n                data.append(cursor.getString(1)).append("\\n")\n            }\n            tv.text = data.toString()\n        }\n    }\n}' },
+      { name: "📄 DBHelper.kt", code: 'package com.example.crud\n\nimport android.content.*\nimport android.database.Cursor\nimport android.database.sqlite.*\n\nclass DBHelper(context: Context) :\n    SQLiteOpenHelper(context, "DB", null, 1) {\n\n    override fun onCreate(db: SQLiteDatabase) {\n        db.execSQL("CREATE TABLE user(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT)")\n    }\n\n    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}\n\n    fun insert(name: String) {\n        val db = writableDatabase\n        val cv = ContentValues()\n        cv.put("name", name)\n        db.insert("user", null, cv)\n    }\n\n    fun getAll(): Cursor {\n        return readableDatabase.rawQuery("SELECT * FROM user", null)\n    }\n}' }
+    ]
+  },
+  {
+    title: "✅ 8. TEXT TO SPEECH PROJECT",
+    files: [
+      { name: "📄 activity_main.xml", code: '<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\n    android:orientation="vertical"\n    android:padding="20dp"\n    android:layout_width="match_parent"\n    android:layout_height="match_parent">\n\n    <EditText android:id="@+id/et"/>\n    <Button android:id="@+id/speak" android:text="Speak"/>\n</LinearLayout>' },
+      { name: "📄 MainActivity.kt", code: 'package com.example.tts\n\nimport android.os.Bundle\nimport android.speech.tts.TextToSpeech\nimport android.widget.*\nimport androidx.appcompat.app.AppCompatActivity\nimport java.util.*\n\nclass MainActivity : AppCompatActivity() {\n\n    lateinit var tts: TextToSpeech\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_main)\n\n        val et = findViewById<EditText>(R.id.et)\n        val btn = findViewById<Button>(R.id.speak)\n\n        tts = TextToSpeech(this) {\n            tts.language = Locale.ENGLISH\n        }\n\n        btn.setOnClickListener {\n            tts.speak(et.text.toString(), TextToSpeech.QUEUE_FLUSH, null, null)\n        }\n    }\n}' }
+    ]
+  }
+];
+
+function copyCode(btn, text) {
+    navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = "✅ Copied!";
+        btn.classList.add("done");
+        setTimeout(function() {
+            btn.textContent = "Copy";
+            btn.classList.remove("done");
+        }, 2000);
+    });
+}
+
+var container = document.getElementById("content");
+
+projects.forEach(function(proj) {
+    var card = document.createElement("div");
+    card.className = "project";
+
+    var titleDiv = document.createElement("div");
+    titleDiv.className = "project-title";
+    titleDiv.textContent = proj.title;
+    card.appendChild(titleDiv);
+
+    proj.files.forEach(function(file) {
+        var block = document.createElement("div");
+        block.className = "file-block";
+
+        var nameRow = document.createElement("div");
+        nameRow.className = "file-name";
+
+        var nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+
+        var copyBtn = document.createElement("button");
+        copyBtn.className = "copy-btn";
+        copyBtn.textContent = "Copy";
+        copyBtn.onclick = (function(btn, code) {
+            return function() { copyCode(btn, code); };
+        })(copyBtn, file.code);
+
+        nameRow.appendChild(nameSpan);
+        nameRow.appendChild(copyBtn);
+
+        var pre = document.createElement("pre");
+        pre.textContent = file.code;
+
+        block.appendChild(nameRow);
+        block.appendChild(pre);
+        card.appendChild(block);
+    });
+
+    container.appendChild(card);
+});
+
+</script>
+</body>
+</html>
